@@ -1,0 +1,15 @@
+"use client";
+import { BarChart3, BriefcaseBusiness, ClipboardList, FileText, LayoutDashboard, Plus, Settings, Users, X } from "lucide-react";
+export type View = "dashboard" | "inquiry" | "quotations" | "clients" | "projects" | "settings";
+const links: { id: View; label: string; icon: typeof LayoutDashboard }[] = [
+  { id: "dashboard", label: "Dashboard", icon: LayoutDashboard }, { id: "inquiry", label: "New Inquiry", icon: Plus }, { id: "quotations", label: "Quotation List", icon: FileText }, { id: "clients", label: "Clients", icon: Users }, { id: "projects", label: "Projects", icon: BriefcaseBusiness }
+];
+export function Sidebar({ active, onChange, mobileOpen, onClose }: { active: View; onChange: (v: View) => void; mobileOpen: boolean; onClose: () => void }) {
+  const select = (view: View) => { onChange(view); onClose(); };
+  return <><div onClick={onClose} className={`fixed inset-0 z-30 bg-slate-950/60 transition md:hidden ${mobileOpen ? "opacity-100" : "pointer-events-none opacity-0"}`} />
+    <aside className={`glass glass-strong fixed inset-y-3 left-3 z-40 flex w-[272px] flex-col rounded-[1.7rem] p-4 transition-transform duration-300 md:sticky md:top-5 md:h-[calc(100vh-2.5rem)] md:translate-x-0 ${mobileOpen ? "translate-x-0" : "-translate-x-[calc(100%+1rem)]"}`}>
+      <div className="mb-9 flex items-center justify-between px-2"><div className="flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-violet-400 via-fuchsia-400 to-cyan-300 shadow-lg shadow-fuchsia-500/20">Ig</span><span className="text-lg font-bold tracking-tight">Infra Glance<span className="text-violet-300">.</span></span></div><button onClick={onClose} className="rounded-lg p-2 text-slate-300 md:hidden"><X size={19}/></button></div>
+      <nav className="space-y-1.5">{links.map(({ id, label, icon: Icon }) => <button key={id} onClick={() => select(id)} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-left text-sm font-medium transition ${active === id ? "bg-white/[.14] text-white shadow-inner shadow-white/10" : "text-slate-300 hover:bg-white/[.07] hover:text-white"}`}><Icon size={18} className={active === id ? "text-violet-300" : "text-slate-400"}/>{label}{id === "inquiry" && <span className="ml-auto rounded-md bg-violet-400/15 px-1.5 py-0.5 text-[10px] text-violet-200">NEW</span>}</button>)}</nav>
+      <div className="mt-auto"><div className="mb-3 rounded-2xl border border-violet-300/15 bg-violet-400/[.09] p-3.5"><p className="text-xs font-semibold text-violet-200">Need a hand?</p><p className="mt-1 text-xs leading-5 text-slate-400">Visit the help centre or talk to our team.</p><button className="mt-3 text-xs font-semibold text-violet-300">Get support →</button></div><button onClick={() => select("settings")} className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm font-medium ${active === "settings" ? "bg-white/[.14] text-white" : "text-slate-300 hover:bg-white/[.07]"}`}><Settings size={18} className="text-slate-400"/>Settings</button></div>
+    </aside></>;
+}

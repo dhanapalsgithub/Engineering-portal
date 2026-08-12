@@ -1,0 +1,6 @@
+import { type View } from "./sidebar";
+import { FileText, FolderKanban, Settings2, Users } from "lucide-react";
+const copy: Record<Exclude<View, "dashboard" | "inquiry">, { title: string; detail: string; icon: typeof Users }> = {
+  quotations: { title: "Your quotations will appear here", detail: "Create a quotation from an inquiry to start tracking proposals.", icon: FileText }, clients: { title: "Build your client directory", detail: "Convert an inquiry to add a client profile to this workspace.", icon: Users }, projects: { title: "A clear view of delivery", detail: "Your converted projects will be organised here.", icon: FolderKanban }, settings: { title: "Workspace settings", detail: "Personalise your Velora workspace and team preferences.", icon: Settings2 }
+};
+export function PlaceholderView({ view }: { view: Exclude<View, "dashboard" | "inquiry"> }) { const { title, detail, icon: Icon } = copy[view]; return <div className="glass grid min-h-72 place-items-center rounded-3xl p-8 text-center"><div><span className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-violet-400/15 text-violet-200"><Icon size={25}/></span><h2 className="mt-5 text-xl font-semibold">{title}</h2><p className="mx-auto mt-2 max-w-sm text-sm leading-6 text-slate-400">{detail}</p></div></div>; }
